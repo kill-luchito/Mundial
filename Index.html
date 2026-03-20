@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial Muldian 2026 - Equipos Participantes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a472a 0%, #0a2a1a 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .worldcup-header {
+            background: rgba(0,0,0,0.7);
+            border-bottom: 3px solid #ffd700;
+            backdrop-filter: blur(10px);
+        }
+        .card-equipo {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .card-equipo:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .card-equipo .card-header {
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .grupo-a { background: linear-gradient(135deg, #3498db, #2980b9); color: white; }
+        .grupo-b { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
+        .grupo-c { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; }
+        .grupo-d { background: linear-gradient(135deg, #f39c12, #e67e22); color: white; }
+        .grupo-e { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; }
+        .grupo-f { background: linear-gradient(135deg, #1abc9c, #16a085); color: white; }
+        .grupo-g { background: linear-gradient(135deg, #e84393, #c2185b); color: white; }
+        .grupo-h { background: linear-gradient(135deg, #7f8c8d, #5d6d6e); color: white; }
+        .default-grupo { background: linear-gradient(135deg, #34495e, #2c3e50); color: white; }
+        
+        .badge-grupo {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+        .footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+        .equipo-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .info-mundial {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="worldcup-header py-3 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 text-white">
+                        <i class="fas fa-futbol me-2"></i> Mundial Muldian 2026
+                    </h1>
+                    <p class="lead text-white-50">Los 32 mejores equipos del mundo compiten por la gloria eterna</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2245/2245379.png" alt="World Cup" height="70" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Contexto del Mundial -->
+        <div class="info-mundial animate__animated animate__fadeIn">
+            <div class="row">
+                <div class="col-md-8">
+                    <h2><i class="fas fa-globe-americas me-2"></i>Mundial Muldian 2026</h2>
+                    <p>La edición número 23 de la Copa Mundial de la FIFA se celebrará en 2026, siendo la primera vez que participan 48 selecciones. Este torneo histórico se llevará a cabo en 16 ciudades de Estados Unidos, México y Canadá, marcando un hito en la historia del fútbol mundial.</p>
+                    <p><strong>Formato:</strong> 48 equipos divididos en 16 grupos de 3. Los dos primeros de cada grupo avanzan a una fase de eliminación directa de 32 equipos.</p>
+                    <p><strong>Sedes principales:</strong> MetLife Stadium (NJ), AT&T Stadium (TX), SoFi Stadium (CA), Estadio Azteca (México) y más.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-trophy" style="font-size: 5rem; color: #ffd700;"></i>
+                    <h3 class="mt-2">¡La gloria espera!</h3>
+                    <p>Del 11 de junio al 19 de julio de 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de filtro -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="btn-group flex-wrap" role="group" aria-label="Filtros de grupo">
+                    <button class="btn btn-light filter-btn active" data-grupo="todos">Todos los equipos</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="A">Grupo A</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="B">Grupo B</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="C">Grupo C</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="D">Grupo D</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="E">Grupo E</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="F">Grupo F</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="G">Grupo G</button>
+                    <button class="btn btn-outline-light filter-btn" data-grupo="H">Grupo H</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor de equipos -->
+        <div id="equipos-container" class="row">
+            <div class="col-12 loading-spinner">
+                <div class="text-center">
+                    <div class="spinner-border text-light" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="text-white mt-3">Cargando equipos participantes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p><i class="fas fa-code"></i> Desarrollado con Bootstrap, JavaScript y Supabase API | Mundial Muldian 2026</p>
+            <p class="small">Datos oficiales de los equipos clasificados</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle con Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Configuración de la API - REEMPLAZA ESTOS VALORES CON TUS CLAVES REALES
+        const API_URL = 'https://hkkiypprnptqjamlzmxd.supabase.co/rest/v1/equipos?select=*';
+        const API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhra2l5cHBybnB0cWphbWx6bXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMzg5NTYsImV4cCI6MjA4OTYxNDk1Nn0.Au_hVL0wfgSLfBDHIVZ7xolq6Gm2p0AVkzciiWq-epQ';  // Reemplazar con la apikey real
+        const API_AUTH = 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhra2l5cHBybnB0cWphbWx6bXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMzg5NTYsImV4cCI6MjA4OTYxNDk1Nn0.Au_hVL0wfgSLfBDHIVZ7xolq6Gm2p0AVkzciiWq-epQ';  // Reemplazar con el token de autorización real
+        
+        let equiposOriginales = [];
+        let equiposFiltrados = [];
+
+        // Función asíncrona para consumir la API con fetch
+        async function obtenerEquipos() {
+            try {
+                // Mostrar spinner de carga
+                const container = document.getElementById('equipos-container');
+                container.innerHTML = `
+                    <div class="col-12 loading-spinner">
+                        <div class="text-center">
+                            <div class="spinner-border text-light" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <p class="text-white mt-3">Cargando equipos del mundial...</p>
+                        </div>
+                    </div>
+                `;
+
+                // Realizar la petición fetch con los headers necesarios
+                const response = await fetch(API_URL, {
+                    method: 'GET',
+                    headers: {
+                        'apikey': API_KEY,
+                        'Authorization': API_AUTH,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                // Verificar si la respuesta es exitosa
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status} - ${response.statusText}`);
+                }
+
+                // Parsear la respuesta JSON
+                const data = await response.json();
+                
+                // Validar que los datos tengan el formato esperado
+                if (!Array.isArray(data)) {
+                    throw new Error('Los datos recibidos no son un array válido');
+                }
+
+                equiposOriginales = data;
+                equiposFiltrados = [...equiposOriginales];
+                
+                // Renderizar los equipos
+                renderizarEquipos(equiposFiltrados);
+                
+                // Mostrar mensaje de éxito
+                console.log(`Se cargaron ${equiposOriginales.length} equipos correctamente`);
+                
+            } catch (error) {
+                console.error('Error al obtener los equipos:', error);
+                mostrarError(error.message);
+            }
+        }
+
+        // Función para mostrar error en la interfaz
+        function mostrarError(mensaje) {
+            const container = document.getElementById('equipos-container');
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Error al cargar los datos</h4>
+                        <p>No se pudieron obtener los equipos del mundial. Por favor, verifica:</p>
+                        <ul>
+                            <li>Que las claves API (apikey y Authorization) sean correctas</li>
+                            <li>Tu conexión a internet</li>
+                            <li>Que la API esté disponible</li>
+                        </ul>
+                        <hr>
+                        <p class="mb-0"><strong>Detalle técnico:</strong> ${mensaje}</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <button class="btn btn-primary" onclick="obtenerEquipos()">
+                        <i class="fas fa-sync-alt"></i> Reintentar
+                    </button>
+                </div>
+            `;
+        }
+
+        // Función para obtener la clase CSS según el grupo
+        function getGrupoClass(grupo) {
+            if (!grupo) return 'default-grupo';
+            const grupoUpper = grupo.toUpperCase();
+            switch(grupoUpper) {
+                case 'A': return 'grupo-a';
+                case 'B': return 'grupo-b';
+                case 'C': return 'grupo-c';
+                case 'D': return 'grupo-d';
+                case 'E': return 'grupo-e';
+                case 'F': return 'grupo-f';
+                case 'G': return 'grupo-g';
+                case 'H': return 'grupo-h';
+                default: return 'default-grupo';
+            }
+        }
+
+        // Función para obtener ícono según el nombre del equipo
+        function getEquipoIcon(nombre) {
+            const paises = {
+                'brasil': '🇧🇷', 'argentina': '🇦🇷', 'españa': '🇪🇸', 'alemania': '🇩🇪',
+                'francia': '🇫🇷', 'inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'italia': '🇮🇹', 'holanda': '🇳🇱',
+                'portugal': '🇵🇹', 'mexico': '🇲🇽', 'usa': '🇺🇸', 'canada': '🇨🇦'
+            };
+            const nombreLower = nombre.toLowerCase();
+            for (let [pais, icono] of Object.entries(paises)) {
+                if (nombreLower.includes(pais)) return icono;
+            }
+            return '⚽';
+        }
+
+        // Función para renderizar los equipos en el DOM
+        function renderizarEquipos(equipos) {
+            const container = document.getElementById('equipos-container');
+            
+            if (!equipos || equipos.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> No hay equipos disponibles para este grupo.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Ordenar equipos por grupo y nombre
+            const equiposOrdenados = [...equipos].sort((a, b) => {
+                if (a.grupo !== b.grupo) return (a.grupo || '').localeCompare(b.grupo || '');
+                return (a.nombre || '').localeCompare(b.nombre || '');
+            });
+
+            // Generar HTML para cada equipo
+            let html = '';
+            equiposOrdenados.forEach(equipo => {
+                const grupoClass = getGrupoClass(equipo.grupo);
+                const icono = getEquipoIcon(equipo.nombre);
+                
+                html += `
+                    <div class="col-md-3 col-sm-6 mb-4 equipo-card" data-grupo="${equipo.grupo || ''}">
+                        <div class="card card-equipo h-100 shadow">
+                            <div class="card-header ${grupoClass}">
+                                Grupo ${equipo.grupo || '?'}
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="equipo-icon">
+                                    ${icono}
+                                </div>
+                                <h5 class="card-title mt-2 fw-bold">${equipo.nombre || 'Nombre no disponible'}</h5>
+                                <div class="mt-3">
+                                    <span class="badge-grupo ${grupoClass}">
+                                        <i class="fas fa-users"></i> Grupo ${equipo.grupo || 'Sin asignar'}
+                                    </span>
+                                </div>
+                                <p class="card-text mt-3 small text-muted">
+                                    <i class="fas fa-futbol"></i> Participante #${equipo.id || 'N/A'}
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pb-3">
+                                <button class="btn btn-sm btn-outline-secondary ver-detalle" data-id="${equipo.id}">
+                                    <i class="fas fa-info-circle"></i> Ver detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Agregar event listeners a los botones de detalle
+            document.querySelectorAll('.ver-detalle').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    const equipo = equiposOriginales.find(eq => eq.id == id);
+                    if (equipo) {
+                        mostrarModalDetalle(equipo);
+                    }
+                });
+            });
+        }
+
+        // Función para mostrar modal con detalles del equipo
+        function mostrarModalDetalle(equipo) {
+            // Crear modal dinámicamente si no existe
+            let modal = document.getElementById('detalleModal');
+            if (!modal) {
+                const modalHTML = `
+                    <div class="modal fade" id="detalleModal" tabindex="-1" aria-labelledby="detalleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="detalleModalLabel">Detalles del equipo</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body" id="modalBody">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                modal = document.getElementById('detalleModal');
+            }
+            
+            const grupoClass = getGrupoClass(equipo.grupo);
+            const icono = getEquipoIcon(equipo.nombre);
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="text-center">
+                    <div class="equipo-icon" style="font-size: 4rem;">
+                        ${icono}
+                    </div>
+                    <h3 class="mt-2">${equipo.nombre}</h3>
+                    <div class="mt-3">
+                        <span class="badge-grupo ${grupoClass}" style="font-size: 1rem;">
+                            <i class="fas fa-users"></i> Grupo ${equipo.grupo}
+                        </span>
+                    </div>
+                    <hr>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <p><strong><i class="fas fa-hashtag"></i> ID:</strong> ${equipo.id}</p>
+                        </div>
+                        <div class="col-6">
+                            <p><strong><i class="fas fa-trophy"></i> Mundial:</strong> Muldian 2026</p>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-globe"></i> ${equipo.nombre} participará en el Mundial Muldian 2026, buscando la gloria eterna.
+                    </div>
+                </div>
+            `;
+            
+            const bsModal = new bootstrap.Modal(modal);
+            bsModal.show();
+        }
+
+        // Función para filtrar equipos por grupo
+        function filtrarPorGrupo(grupo) {
+            if (grupo === 'todos') {
+                equiposFiltrados = [...equiposOriginales];
+            } else {
+                equiposFiltrados = equiposOriginales.filter(equipo => 
+                    equipo.grupo && equipo.grupo.toUpperCase() === grupo.toUpperCase()
+                );
+            }
+            renderizarEquipos(equiposFiltrados);
+        }
+
+        // Configurar event listeners para los botones de filtro
+        function configurarFiltros() {
+            const filtros = document.querySelectorAll('.filter-btn');
+            filtros.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Actualizar clases activas
+                    filtros.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const grupo = this.getAttribute('data-grupo');
+                    filtrarPorGrupo(grupo);
+                });
+            });
+        }
+
+        // Inicializar la aplicación
+        async function init() {
+            await obtenerEquipos();
+            configurarFiltros();
+        }
+
+        // Verificar que las claves API estén configuradas
+        function verificarConfiguracionAPI() {
+            if (API_KEY === 'TU_API_KEY_AQUI' || API_AUTH === 'TU_AUTHORIZATION_AQUI') {
+                console.warn('⚠️ ATENCIÓN: Debes configurar las claves API en el código (API_KEY y API_AUTH)');
+                const container = document.getElementById('equipos-container');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="alert alert-warning">
+                                <h4><i class="fas fa-key"></i> Configuración requerida</h4>
+                                <p>Por favor, reemplaza <code>TU_API_KEY_AQUI</code> y <code>TU_AUTHORIZATION_AQUI</code> con tus claves reales de Supabase.</p>
+                                <p>Las claves deben estar en las variables <strong>API_KEY</strong> y <strong>API_AUTH</strong> dentro del código JavaScript.</p>
+                                <button class="btn btn-warning mt-2" onclick="location.reload()">
+                                    <i class="fas fa-sync-alt"></i> Reintentar después de configurar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Iniciar la aplicación con verificación
+        if (verificarConfiguracionAPI()) {
+            init();
+        }
+    </script>
+</body>
+</html>
